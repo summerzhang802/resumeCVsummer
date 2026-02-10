@@ -410,10 +410,20 @@ img {
 .experience__line {
   display: block;
   width: 2px;
-  height: 110%;
+  height: 150%;
   background-color: var(--text-color-light);
   transform: translate(7px, 0);
 }
+/* NEW line */
+
+.experience__line2 {
+  display: block;
+  width: 2px;
+  height: 210%;
+  background-color: var(--text-color-light);
+  transform: translate(7px, 0);
+}
+
 .education__data,
 .experience__data {
   gap: 0.5rem;
