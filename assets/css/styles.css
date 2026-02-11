@@ -719,3 +719,28 @@ img {
     column-gap: 3.5rem;
   }
 }
+
+.floating-cat{
+  position: fixed;
+  left: -120px;
+  bottom: 24px;
+  width: 96px;
+  height: 96px;
+  z-index: 9999;
+  pointer-events: none; /* 不挡你点按钮/导航 */
+  animation: cat-run 24s linear infinite;
+}
+
+.floating-cat lottie-player{
+  width: 100%;
+  height: 100%;
+  background: transparent !important;
+
+}
+
+@keyframes cat-run{
+  0%   { transform: translateX(-140px); }
+  100% { transform: translateX(calc(100vw + 140px)); }
+}
+
+
