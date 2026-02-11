@@ -149,3 +149,43 @@ const countdownTimer = setInterval(() => {
     countdownElement.innerHTML = "The day has arrived!";
   }
 }, 1000);
+
+/* ===== Lottie Cat: bounce around the screen ===== */
+(() => {
+  const el = document.getElementById("catPlayer");
+  if (!el) return;
+
+  let x = 20;
+  let y = window.innerHeight * 0.7;
+  let vx = 1.2;
+  let vy = 0.8;
+
+  function step() {
+    // PDF 模式别跑
+    if (document.body.classList.contains("scale-cv")) {
+      requestAnimationFrame(step);
+      return;
+    }
+
+    const w = el.offsetWidth || 90;
+    const h = el.offsetHeight || 90;
+    const maxX = window.innerWidth - w;
+    const maxY = window.innerHeight - h;
+
+    x += vx;
+    y += vy;
+
+    if (x <= 0 || x >= maxX) vx *= -1;
+    if (y <= 0 || y >= maxY) vy *= -1;
+
+    el.style.transform = `translate(${x}px, ${y}px) scaleX(${vx >= 0 ? 1 : -1})`;
+    requestAnimationFrame(step);
+  }
+
+  window.addEventListener("resize", () => {
+    x = Math.min(Math.max(0, x), window.innerWidth - (el.offsetWidth || 90));
+    y = Math.min(Math.max(0, y), window.innerHeight - (el.offsetHeight || 90));
+  });
+
+  requestAnimationFrame(step);
+})();
